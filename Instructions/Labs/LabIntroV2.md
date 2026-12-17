@@ -20,7 +20,7 @@ Participants should have:
 
 - **Basic Knowledge of Kubernetes:** A basic understanding of Kubernetes concepts such as pods, containers, deployments, and services.
 
-## Architechture
+## Architecture
 
 This architecture illustrates the flow of deploying and managing a multi-container application using Azure Kubernetes Service (AKS). The process begins with the Azure Portal, where an AKS cluster is created and configured. Within the AKS cluster, multiple components are deployed as separate pods, including the storefront, product service, order service, and order queue. These microservices work together to simulate a retail scenario, with each service running independently but communicating seamlessly within the Kubernetes environment. The architecture ensures scalability, high availability, and efficient management of containerized applications in the cloud.
 
@@ -36,7 +36,7 @@ This architecture illustrates the flow of deploying and managing a multi-contain
 
 ## Getting Started with Lab
  
-Welcome to your Cloud Native Apps with Azure Services! We've prepared a seamless environment for you to explore and learn Azure Security Technologies. Let's begin by making the most of this experience:
+Welcome to your Cloud Native Apps with Azure Services! We've prepared a seamless environment for you to explore and learn Azure Kubernetes Service. Let's begin by making the most of this experience:
 
 ## Accessing Your Lab Environment
  

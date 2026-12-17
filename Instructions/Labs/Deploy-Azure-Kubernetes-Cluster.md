@@ -22,70 +22,84 @@ In this exercise, we set up an Azure Kubernetes Service (AKS) cluster via the Az
 
 1. On the Azure portal home page, select **Create a resource**.
 
-    ![.](../images/cdn-nat-lab1-ex1-g1.png)
+    ![Screenshot of the Azure portal home page with Create a resource highlighted](../images/cdn-nat-lab1-ex1-g1.png)
   
 1. In the search bar, enter **Azure Kubernetes Service aks (1)** and select **azure kubernetes service aks (2)** from the results.
 
-    ![.](../images/cdn-nat-lab1-ex1-g2.png)
+    ![Screenshot of the marketplace search with Azure Kubernetes Service aks typed and the matching suggestion highlighted](../images/cdn-nat-lab1-ex1-g2.png)
 
-1. From the results, select **Create (1)**, then select **Azure Kubernetes Service (AKS) (2)**.
+    > **Note**: If a **Private Offers are now here** pop-up appears on the **Marketplace** page, select **Close**.
 
-    ![.](../images/cdn-nat-lab1-ex1-g3.png)
+    ![Screenshot of the Private Offers are now here pop-up with the Close button highlighted](../images/cdn-nat-lab1-ex1-g2a.png)
 
-1. On the **Basics** tab of **Create Kubernetes Cluster**, configure the following options and leave all other settings as default and click on **Next** **(12)**. 
+1. From the results, select the **Azure Kubernetes Service (AKS)** tile.
 
-    - **Subscription**: Select Avaiable Subscription **(1)**.
+    ![Screenshot of the Marketplace results with the Azure Kubernetes Service (AKS) tile highlighted](../images/cdn-nat-lab1-ex1-g3.png)
+
+1. On the **Azure Kubernetes Service (AKS)** page, ensure **Plan** is set to **Azure Kubernetes Service (AKS) (1)**, then select **Create (2)**.
+
+    ![Screenshot of the Azure Kubernetes Service (AKS) offer page with the Plan list and the Create button highlighted](../images/cdn-nat-lab1-ex1-g3b.png)
+
+1. On the **Basics** tab of **Create Kubernetes cluster**, configure the following options, leave all other settings as default, and select **Next** **(12)**.
+
+    - **Subscription**: Select the available subscription **(1)**.
     - **Resource group**: Select **<inject key="resourcegroup" enableCopy="false"/>** **(2)**.
     - **Cluster preset configuration**: Select `Dev/Test` **(3)**.
     - **Kubernetes cluster name**: Enter **myAKSCluster-<inject key="DeploymentID"  enableCopy="false"/>** **(4)**.
     - **Region**: **<inject key="region"  enableCopy="false"/>** **(5)**.
     - **Fleet Manager**: Select `None` **(6)**.
-    - **Availability zones**: Select `None` **(7)**.
-    - **AKS pricing tier**: Select `free` **(8)**.
+    - **Availability zones**: Ensure it shows `None` **(7)**.
+    - **AKS pricing tier**: Select `Free` **(8)**.
     - **Kubernetes Version**: Leave it to `default` version **(9)**.
     - **Node security channel type**: Select **Node image** **(10)**.
     - **Authentication and authorization**: Leave the setting set to `Local accounts with Kubernetes RBAC` **(11)**.
 
-        ![](../images/cdn-nat-lab1-ex1-g4.png)
+        ![Screenshot of the Basics tab with subscription, resource group, preset, cluster name, region, Fleet Manager and availability zones highlighted](../images/cdn-nat-lab1-ex1-g4.png)
 
-        ![](../images/cdn-nat-lab1-ex1-g5.png)
+        ![Screenshot of the Basics tab with pricing tier, Kubernetes version, node security channel type, authentication and the Next button highlighted](../images/cdn-nat-lab1-ex1-g5.png)
 
-1. On the **Node pools** tab, select **agentpool** **(1)** node pool, click on **Delete** **(2)**.
+1. On the **Node pools** tab, select the **agentpool** **(1)** node pool, and then select **Delete** **(2)**.
 
-    ![](../images/cdn-nat-lab1-ex1-g6.png)
+    ![Screenshot of the Node pools tab with the agentpool row and the Delete button highlighted](../images/cdn-nat-lab1-ex1-g6.png)
   
 1. In the **Node pools** tab, select **Add node pool (1)** and choose **Add a Virtual Machine Scale Set node pool (2)**.
 
-    ![](../images/cdn-nat-lab1-ex1-g7.png)
+    ![Screenshot of the Add node pool menu with Add a Virtual Machine Scale Set node pool highlighted](../images/cdn-nat-lab1-ex1-g7.png)
 
-1. Enter the following detils in **Update node pool** tab and click on **Add** **(7)**.
+1. On the **Basics** tab of the **Add a node pool** page, enter the following details:
 
-    - **Node pool name**: Enter node name as `nplinux` **(1)**.
-    - **Mode**: Select `System` **(2)**
-    - **OS SKU**: select `Ubuntu Linux` **(3)**.
-    - **Availability zones**: setting to `None` **(4)**.
+    - **Node pool name**: Enter `nplinux` **(1)**.
+    - **Mode**: Select `System` **(2)**.
+    - **OS SKU**: Ensure `Ubuntu Linux` is selected **(3)**.
+    - **Availability zones**: Open the list and clear **Zone 1**, **Zone 2**, and **Zone 3** so that the field shows `None` **(4)**.
   
-        ![](../images/cdn-nat-lab1-ex1-g8.png)
+        ![Screenshot of the Add a node pool page with node pool name, System mode, OS SKU and availability zones highlighted](../images/cdn-nat-lab1-ex1-g8.png)
   
-1. In the **Add a node pool** tab, on **Node size**, select **Choose a size**.
+1. On the **Add a node pool** page, under **Node size**, select **Choose a size**.
 
-    ![](../images/cdn-nat-lab1-ex1-g9.png)
+    ![Screenshot of the Node size field with the Choose a size link highlighted](../images/cdn-nat-lab1-ex1-g9.png)
 
 1. In the **Select a VM size** pane, enter **D2s_v3 (1)** in the search bar, expand **D-Series v3 (2)**, select **D2s_v3 (3)**, and then click **Select (4)**.
 
-    ![](../images/cdn-nat-lab1-ex1-g10.png)
+    ![Screenshot of the Select a VM size pane with the search text, D-Series v3 group, D2s_v3 row and Select button highlighted](../images/cdn-nat-lab1-ex1-g10.png)
 
-1. In the **Add a node pool** tab, on Scale method, ensure **Autoscale - Recommended (1)** is selected, and then click **Add (2)**.
+1. On the **Add a node pool** page, under **Scale method**, ensure **Autoscale - Recommended (1)** is selected, and then select **Add (2)**.
 
-    ![](../images/cdn-nat-lab1-ex1-g11.png)
+    ![Screenshot of the Scale method options with Autoscale and the Add button highlighted](../images/cdn-nat-lab1-ex1-g11.png)
 
-1. In the **Node pools** tab, verify the node pool configuration and select **Review + create**.
+1. On the **Node pools** tab, verify that the **nplinux** node pool is listed, and then select the **Monitoring** tab.
 
-    ![](../images/cdn-nat-lab1-ex1-g12.png)
+    ![Screenshot of the Node pools tab showing the nplinux node pool with the Monitoring tab highlighted](../images/cdn-nat-lab1-ex1-g12.png)
 
-1. On the **Review + create** tab, verify the configuration and select **Create**.
+1. On the **Monitoring** tab, scroll down to **Alerts**, clear **Enable recommended alert rules (1)**, and then select **Review + create (2)**.
 
-    ![](../images/cdn-nat-lab1-ex1-g13.png)
+    > **Note**: The recommended alert rules are now selected by default. The lab environment does not allow them, so validation fails if you leave this option selected.
+
+    ![Screenshot of the Alerts section with Enable recommended alert rules cleared and the Review + create button highlighted](../images/cdn-nat-lab1-ex1-g12b.png)
+
+1. On the **Review + create** tab, wait for validation to finish, verify the configuration, and then select **Create**.
+
+    ![Screenshot of the Review + create tab with the Create button highlighted](../images/cdn-nat-lab1-ex1-g13.png)
 
     > **Note**: The Deployment will take 5 to 10 minutes to create the AKS cluster, so you can proceed to the next exercise.
 
@@ -93,42 +107,42 @@ In this exercise, we set up an Azure Kubernetes Service (AKS) cluster via the Az
 
 In this exercise, we connect to an AKS cluster. We start by opening the Cloud Shell in the Azure portal, selecting PowerShell, and setting up a storage account if necessary. We then configure the connection to our Kubernetes cluster and verify it by checking the cluster nodes to ensure they are ready.
 
-1. In the Azure portal, click on **Cloud Shell**
+1. In the Azure portal, select the **Cloud Shell** icon on the top toolbar.
 
-      ![](../images/a-sql-g2.png)
+      ![Screenshot of the Azure portal toolbar with the Cloud Shell icon highlighted](../images/a-sql-g2.png)
 
-1. Now select `PowerShell`.
+1. In the **Welcome to Azure Cloud Shell** dialog, select **PowerShell**.
 
-      ![](../images/a-sql-g3.png)
+      ![Screenshot of the Welcome to Azure Cloud Shell dialog with PowerShell highlighted](../images/a-sql-g3.png)
 
-1. Select **Mount storage account (1)**, choose the default subscription **(2)**, and click **Apply (3)**.
+1. In the **Getting started** dialog, select **Mount storage account (1)**, choose the available subscription under **Storage account subscription (2)**, and then select **Apply (3)**.
 
-      ![](../images/a-sql-g4.png)
+      ![Screenshot of the Getting started dialog with Mount storage account, the subscription list and Apply highlighted](../images/a-sql-g4.png)
 
-1. Select **I want to create a storage account (1)** and click **Next (2).**
+1. In the **Mount storage account** dialog, select **I want to create a storage account (1)**, and then select **Next (2)**.
 
-      ![](../images/a-sql-g5.png)
+      ![Screenshot of the Mount storage account dialog with I want to create a storage account and Next highlighted](../images/a-sql-g5.png)
 
-1. Provide all the details below. Click on **Create (5)**.
+1. In the **Create storage account** dialog, provide the following details, and then select **Create (5)**.
 
       - **Resource group (1)**: Select the **<inject key="resourcegroup" enableCopy="false"/>**  Resource group.
       - **Region (2)**: **<inject key="region"  enableCopy="false"/>**.
-      - **Storage account (3)**: Enter the name as **storage<inject key="DeploymentID"  enableCopy="false"/>** .
+      - **Storage account name (3)**: Enter the name as **storage<inject key="DeploymentID"  enableCopy="false"/>** .
       - **File share (4)**: Enter `blob` 
 
-        ![](../images/a-sql-g6.png)
+        ![Screenshot of the Create storage account dialog with resource group, region, storage account name, file share and Create highlighted](../images/a-sql-g6.png)
 
 1. Configure `kubectl` to connect to your Kubernetes cluster using the `Import-AzAksCredential` cmdlet. This command downloads credentials and configures the Kubernetes CLI to use them.
 
       ```
-      Import-AzAksCredential -ResourceGroupName <resouresegroupname> -Name <myAKSClustername>
+      Import-AzAksCredential -ResourceGroupName <resourcegroupname> -Name <myAKSClustername>
       ```
 
-      > **Note**: Replace `<resouresegroupname>` with **<inject key="resourcegroup" enableCopy="true"/>**  and `<myAKSClustername>` with **myAKSCluster-<inject key="DeploymentID"  enableCopy="true"/>**.
+      > **Note**: Replace `<resourcegroupname>` with **<inject key="resourcegroup" enableCopy="true"/>**  and `<myAKSClustername>` with **myAKSCluster-<inject key="DeploymentID"  enableCopy="true"/>**.
 
-1. Confirm, do you want to import the Kubernetes config? Type `y` and press `Enter`.
+1. When prompted **Do you want to import the Kubernetes config?**, type `y` and press **Enter**.
 
-      ![](../images/create-aks-powershell-connect.png)
+      ![Screenshot of Cloud Shell with the Import-AzAksCredential confirmation answered with y](../images/create-aks-powershell-connect.png)
 
 1. Verify the connection to your cluster using `kubectl` to return the cluster nodes.
 
@@ -136,36 +150,27 @@ In this exercise, we connect to an AKS cluster. We start by opening the Cloud Sh
       kubectl get nodes
       ```
 
-      > The following example output shows the single node created in the previous steps. Make sure the node status is Ready.
+      > The following example output shows the nodes in the **nplinux** node pool. Because the node pool uses autoscale, you may see one or two nodes. Make sure the status of each node is **Ready**; a newly added node can show **NotReady** for a minute or two.
 
-      ![](../images/cdn-nat-lab1-ex1-g14.png)
+      ![Screenshot of the kubectl get nodes output with the nodes in Ready status](../images/cdn-nat-lab1-ex1-g14.png)
 
 ### Exercise 3: Deploy the application
 
 In this exercise, we deploy an application to an AKS cluster using a Kubernetes manifest file. To deploy the application, you use a manifest file to create all the objects required to run the AKS Store application. A Kubernetes manifest file defines a cluster's desired state, such as which container images to run. The manifest includes the following Kubernetes deployments and services:
 
-![](../images/aks-store-architecture.png)
+![Diagram of the AKS Store application architecture](../images/aks-store-architecture.png)
 
 - **Store front**: Web application for customers to view products and place orders.
 - **Product service**: Shows product information.
 - **Order service**: Places orders.
 - **Rabbit MQ**: Message queue for an order queue.
 
-1. Create a file named `aks-store-quickstart.yaml` by running the command below.
+1. Create a file named `aks-store-quickstart.yaml` and open it in the Cloud Shell editor by running the command below.
 
     ```
     code aks-store-quickstart.yaml
     ```
-1. After running the command, a pop-up window will show up. click on **confirm**. It will take you to the classic PowerShell terminal.
- 
-     ![](../images/a-sql-g7.png)
 
-1. Run the command below again, and it will open the code editor.
-
-   ```
-   code aks-store-quickstart.yaml
-   ```
-   
 1. Copy and paste the following manifest into the editor:
 
     ```yaml
@@ -397,7 +402,7 @@ In this exercise, we deploy an application to an AKS cluster using a Kubernetes 
       type: LoadBalancer
     ```
 
-      ![](../images/cdn-nat-lab1-ex1-g15.png)
+      ![Screenshot of the Cloud Shell editor showing the aks-store-quickstart.yaml manifest](../images/cdn-nat-lab1-ex1-g15.png)
 
 1. **Save** the file by pressing **Ctrl+S** and close the file.
 
@@ -411,6 +416,7 @@ In this exercise, we deploy an application to an AKS cluster using a Kubernetes 
 
     ```output
     deployment.apps/rabbitmq created
+configmap/rabbitmq-enabled-plugins created
     service/rabbitmq created
     deployment.apps/order-service created
     service/order-service created
@@ -420,21 +426,21 @@ In this exercise, we deploy an application to an AKS cluster using a Kubernetes 
     service/store-front created
     ```
 
-      ![](../images/cdn-nat-lab1-ex1-g16.png)
+      ![Screenshot of the kubectl apply output listing the created deployments, config map and services](../images/cdn-nat-lab1-ex1-g16.png)
 
 ### Exercise 4: Test the application
 
-In this exercise, we test the deployed AKS application by ensuring it is running properly. First, we check the status of the pods to confirm they are running. Next, we monitor the service to get the public IP address of the storefront application. Once the public IP is available, we open a web browser to this IP address to access and view the Azure Store app in action. When the application runs, a Kubernetes service exposes the application's front end to the internet. This process can take a few minutes to complete.
+In this exercise, we test the deployed AKS application by ensuring it is running properly. First, we check the status of the pods to confirm they are running. Next, we monitor the service to get the public IP address of the storefront application. Once the public IP is available, we open a web browser to this IP address to access and view the store app in action. When the application runs, a Kubernetes service exposes the application's front end to the internet. This process can take a few minutes to complete.
 
-1. Check the status of the deployed pods using the [kubectl get pods][kubectl-get] command. Make sure all pods are `Running` before proceeding.
+1. Check the status of the deployed pods using the `kubectl get pods` command. Make sure all pods are `Running` before proceeding.
 
     ```console
     kubectl get pods
     ```
 
-    ![](../images/cdn-nat-lab1-ex1-g17.png)
+    ![Screenshot of the kubectl get pods output with all four pods Running](../images/cdn-nat-lab1-ex1-g17.png)
 
-1. Check for a public IP address for the storefront application. Monitor progress using the [kubectl get service][kubectl-get] command with the `--watch` argument.
+1. Check for a public IP address for the storefront application. Monitor progress using the `kubectl get service` command with the `--watch` argument.
 
     ```azurecli
     kubectl get service store-front --watch
@@ -449,7 +455,7 @@ In this exercise, we test the deployed AKS application by ensuring it is running
 
     Once the **EXTERNAL-IP** address changes from *pending* to an actual public IP address, use `CTRL-C` to stop the `kubectl` watch process.
 
-      ![](../images/cdn-nat-lab1-ex1-g18.png)
+      ![Screenshot of the kubectl get service output with the store-front external IP address highlighted](../images/cdn-nat-lab1-ex1-g18.png)
 
     The following example output shows a valid public IP address assigned to the service:
 
@@ -458,9 +464,9 @@ In this exercise, we test the deployed AKS application by ensuring it is running
     store-front   LoadBalancer   10.0.100.10   20.62.159.19   80:30025/TCP   4h5m
     ```
 
-1. Open a web browser to the external IP address of your service to see the Azure Store app in action.
+1. Open a web browser to the external IP address of your service to see the store app (**Contoso Pet Store**) in action.
 
-      ![](../images/aks-output1.png)
+      ![Screenshot of the AKS Store application running in a browser](../images/aks-output1.png)
       
       >**Note:** Browse to the external IP using **http://**, not **https://**.
 

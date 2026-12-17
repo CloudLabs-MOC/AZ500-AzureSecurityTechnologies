@@ -22,7 +22,7 @@ Participants should have:
 
 - **Understanding of Docker:** Understanding the fundamentals of Docker, including creating Dockerfiles, building images, and pushing/pulling images to/from a registry.
 
-## Architechture
+## Architecture
 
 This architecture illustrates the process of storing Docker images in Azure Container Registry (ACR) and deploying them to Azure Kubernetes Service (AKS). A Dockerfile is used to build container images, which are then pushed to ACR. The AKS cluster is configured to securely pull images from ACR and deploy them as external or internal services, ensuring efficient management and orchestration of containerized applications.
 
@@ -40,7 +40,7 @@ This architecture illustrates the process of storing Docker images in Azure Cont
 
 ## Getting Started with Lab
  
-Welcome to your Cloud Native Apps with Azure Services! We've prepared a seamless environment for you to explore and learn Azure Security Technologies. Let's begin by making the most of this experience:
+Welcome to your Cloud Native Apps with Azure Services! We've prepared a seamless environment for you to explore and learn Azure Container Registry and Azure Kubernetes Service. Let's begin by making the most of this experience:
 
 ## Accessing Your Lab Environment
  
@@ -54,27 +54,27 @@ Your virtual machine is your workhorse throughout the workshop. The lab guide is
  
 ## Exploring Your Lab Resources
  
-To get a better understanding of your lab resources and credentials, navigate to the **Environment Details** tab.
+To get a better understanding of your lab resources and credentials, navigate to the **Environment** tab.
  
-![Explore Lab Resources](../images/new02.png)
+![Explore Lab Resources](../images/acraks-gs_env.png)
  
 ## Utilizing the Split Window Feature
  
-For convenience, you can open the lab guide in a separate window by selecting the **Split Window** button from the top right corner.
+For convenience, you can open the lab guide in a separate window. Select the **Layout (1)** button at the top right corner and choose **Guide in a new window (2)**.
  
-![Use the Split Window Feature](../images/new3.png)
+![Use the Split Window Feature](../images/acraks-gs_layout.png)
  
 ## Managing Your Virtual Machine
  
-Feel free to start, stop, or restart your virtual machine as needed from the **Resources** tab. Your experience is in your hands!
+Feel free to start, stop, or restart your virtual machine as needed from the **Resources (1)** tab by using the **Actions (2)** buttons. Your experience is in your hands!
  
-![Manage Your Virtual Machine](../images/m36-gt-lab-gs-g5.png)
+![Manage Your Virtual Machine](../images/acraks-gs_res.png)
 
 ## Lab Guide Zoom In/Zoom Out
 
 To adjust the zoom level for the environment page, click the **A↕ : 100%** icon located next to the timer in the lab environment.
 
-![Manage Your Virtual Machine](../images/new1.png)
+![Lab Guide Zoom In/Zoom Out](../images/acraks-gs_zoom.png)
      
 ## Let's Get Started with Azure Portal
  
@@ -112,7 +112,7 @@ Learner Support Contacts:
    
 Now, click on Next from the lower right corner to move to the next page.
 
-![Start Your Azure Journey](../images/numbering.png)
+![Start Your Azure Journey](../images/acraks-gs_next.png)
 
 ### Happy Learning!!
  
